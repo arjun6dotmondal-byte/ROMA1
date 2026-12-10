@@ -1,7 +1,9 @@
 
 const chat = document.getElementById('chat');
 
-const API_URL = 'https://roma-ai-backend.arjundmondal.workers.dev/chat';
+// Your Cloudflare Worker API
+const API_URL =
+  'https://roma-ai-backend.arjundotmondal.workers.dev/chat';
 
 function addBubble(text, kind) {
   const el = document.createElement('div');
@@ -41,15 +43,19 @@ document.getElementById('chatForm').addEventListener('submit', async (e) => {
 
     if (!response.ok) {
       throw new Error(
-        data.details || data.error || 'AI connection failed'
+        data.details || data.error || 'AI connection failed. HTTP ' + response.status
       );
     }
 
-    loading.textContent = data.reply || 'No answer received.';
+    if (!data.reply) {
+      throw new Error('Backend returned no AI reply.');
+    }
+
+    loading.textContent = data.reply;
 
   } catch (error) {
     loading.textContent =
-      'Sorry! ROMA connection error: ' + error.message;
+      'ROMA connection error: ' + error.message;
   }
 });
 
@@ -58,7 +64,6 @@ document.querySelectorAll('[data-prompt]').forEach(button => {
   button.addEventListener('click', () => {
     document.getElementById('message').value =
       button.dataset.prompt;
-
     document.getElementById('message').focus();
   });
 });
