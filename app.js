@@ -1,186 +1,100 @@
 
-/* =========================================
-   ROMA AI - MAIN APPLICATION
-   Frontend: GitHub Pages
-   Backend: Cloudflare Workers
-========================================= */
+const API_URL =
+  "https://roma-ai-backend.arjundotmondal.workers.dev/chat";
 
-const API_URL = "https://roma-ai-backend.arjundotmondal.workers.dev/chat";
-
-// HTML elements
 const chat = document.getElementById("chat");
-const chatForm = document.getElementById("chatForm");
-const messageInput = document.getElementById("message");
-
-const noteInput = document.getElementById("note");
-const saveNoteButton = document.getElementById("saveNote");
-const savedNote = document.getElementById("saved");
+const form = document.getElementById("chatForm");
+const input = document.getElementById("message");
 
 let firstMessage = true;
 
-// Add a message to chat
-function addMessage(sender, text) {
-    const messageDiv = document.createElement("div");
-
-    messageDiv.className =
-        sender === "user" ? "user-message" : "roma-message";
-
-    const name = document.createElement("strong");
-    name.textContent = sender === "user" ? "You" : "ROMA AI";
-
-    const content = document.createElement("p");
-    content.textContent = text;
-
-    messageDiv.appendChild(name);
-    messageDiv.appendChild(content);
-
-    chat.appendChild(messageDiv);
-
-    chat.scrollTop = chat.scrollHeight;
+function addBubble(text, kind) {
+  const el = document.createElement("div");
+  el.className = "bubble " + kind;
+  el.textContent = text;
+  chat.appendChild(el);
+  chat.scrollTop = chat.scrollHeight;
+  return el;
 }
 
-// Send message to ROMA backend
-async function sendMessage(message) {
+async function sendToRoma(message) {
+  const loading = addBubble("ROMA is thinking...", "bot");
 
-    try {
-        const response = await fetch(API_URL, {
-            method: "POST",
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: message
+      })
+    });
 
-            headers: {
-                "Content-Type": "application/json"
-            },
+    const data = await response.json();
 
-            body: JSON.stringify({
-                message: message
-            })
-        });
-
-        if (!response.ok) {
-            if (response.status === 403) {
-                throw new Error(
-                    "403 Forbidden: Cloudflare backend rejected this request. Check Worker CORS settings."
-                );
-            }
-
-            throw new Error(
-                "Server error: HTTP " + response.status
-            );
-        }
-
-        const data = await response.json();
-
-        if (!data.reply) {
-            throw new Error(
-                "ROMA backend did not return a reply."
-            );
-        }
-
-        addMessage("roma", data.reply);
-
-    } catch (error) {
-
-        console.error("ROMA connection error:", error);
-
-        addMessage(
-            "roma",
-            "Sorry! ROMA connection error: " + error.message
-        );
+    if (!response.ok) {
+      throw new Error(
+        data.details || data.error || "HTTP " + response.status
+      );
     }
+
+    loading.textContent = data.reply || "ROMA returned no reply.";
+
+  } catch (error) {
+    console.error("ROMA Error:", error);
+    loading.textContent =
+      "ROMA connection error: " + error.message;
+  }
 }
 
-// Handle chat form
-if (chatForm && messageInput && chat) {
+if (form && input && chat) {
+  form.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-    chatForm.addEventListener("submit", async function(event) {
+    const message = input.value.trim();
+    if (!message) return;
 
-        event.preventDefault();
+    if (firstMessage) {
+      chat.innerHTML = "";
+      firstMessage = false;
+    }
 
-        const userMessage = messageInput.value.trim();
+    addBubble(message, "user");
+    input.value = "";
 
-        if (!userMessage) {
-            return;
-        }
+    const button = form.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
 
-        if (userMessage.length > 2000) {
-            addMessage(
-                "roma",
-                "Please keep your message under 2000 characters."
-            );
-            return;
-        }
+    await sendToRoma(message);
 
-        // Remove the old starter message on first chat
-        if (firstMessage) {
-            const starterText =
-                "Your message is shown in this starter app, but the AI service is not connected yet. We will connect it in the next setup step.";
-
-            if (chat.textContent.includes(starterText)) {
-                chat.innerHTML = "";
-            }
-
-            firstMessage = false;
-        }
-
-        addMessage("user", userMessage);
-
-        messageInput.value = "";
-
-        const submitButton = chatForm.querySelector(
-            'button[type="submit"], button:not([type])'
-        );
-
-        if (submitButton) {
-            submitButton.disabled = true;
-            submitButton.textContent = "ROMA is thinking...";
-        }
-
-        await sendMessage(userMessage);
-
-        if (submitButton) {
-            submitButton.disabled = false;
-            submitButton.textContent = "Send";
-        }
-
-        messageInput.focus();
-    });
+    if (button) button.disabled = false;
+    input.focus();
+  });
 }
 
-// Suggested prompt buttons
-document.querySelectorAll("[data-prompt]").forEach(function(button) {
-
-    button.addEventListener("click", function() {
-
-        const prompt = button.getAttribute("data-prompt");
-
-        if (prompt && messageInput && chatForm) {
-            messageInput.value = prompt;
-            chatForm.requestSubmit();
-        }
-    });
+// Suggested prompts
+document.querySelectorAll("[data-prompt]").forEach(button => {
+  button.addEventListener("click", () => {
+    input.value = button.dataset.prompt;
+    input.focus();
+  });
 });
 
-// Load saved note
-if (noteInput && savedNote) {
+// Personal notes
+const note = document.getElementById("note");
+const saveNote = document.getElementById("saveNote");
+const saved = document.getElementById("saved");
 
-    const oldNote = localStorage.getItem("roma_note");
-
-    if (oldNote) {
-        noteInput.value = oldNote;
-        savedNote.textContent = "Your note is saved.";
-    }
+if (note) {
+  note.value = localStorage.getItem("roma_note") || "";
 }
 
-// Save personal note
-if (saveNoteButton && noteInput && savedNote) {
-
-    saveNoteButton.addEventListener("click", function() {
-
-        const note = noteInput.value.trim();
-
-        localStorage.setItem("roma_note", note);
-
-        savedNote.textContent = "Note saved successfully.";
-    });
+if (saveNote && note) {
+  saveNote.addEventListener("click", () => {
+    localStorage.setItem("roma_note", note.value);
+    if (saved) saved.textContent = "Note saved successfully.";
+  });
 }
 
-console.log("ROMA AI application loaded successfully.");
+console.log("ROMA AI app.js loaded successfully.");
