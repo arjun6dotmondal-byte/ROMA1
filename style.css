@@ -1,78 +1,303 @@
 
-/* ROMA AI - FORCE CLEAN LIGHT THEME */
+/* =====================================
+   ROMA AI - PROFESSIONAL LIGHT RESTORE
+   ===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1e293b;
+  background: #f1f5f9;
+}
 
 body {
-  background: #f1f5f9 !important;
-  color: #172554 !important;
+  margin: 0;
+  min-height: 100vh;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .app {
-  background: #f8fafc !important;
+  width: min(100% - 30px, 760px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px;
+  background: #ffffff;
+  box-shadow: 0 0 30px rgba(15, 23, 42, .06);
+}
+
+/* HEADER */
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.logo {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 800;
+  box-shadow: 0 5px 15px #2563eb35;
 }
 
 header h1 {
-  color: #2563eb !important;
-  background: none !important;
+  margin: 0;
+  font-size: 25px;
+  color: #1d4ed8;
+  letter-spacing: 1px;
 }
 
-header p,
-footer {
-  color: #64748b !important;
+header p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.status {
+  margin-left: auto;
+  padding: 7px 12px;
+  border-radius: 30px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* MAIN */
+
+main {
+  display: block;
 }
 
 .welcome {
-  background: linear-gradient(120deg, #2563eb, #38bdf8) !important;
-  border: none !important;
-  color: white !important;
+  margin: 25px 0 20px;
+  padding: 28px 24px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #1d4ed8, #38bdf8);
+  color: white;
+  box-shadow: 0 8px 22px #2563eb25;
+}
+
+.welcome h2 {
+  margin: 0 0 10px;
+  font-size: 25px;
 }
 
 .welcome p {
-  color: white !important;
+  margin: 0;
+  color: #eff6ff;
+  font-size: 14px;
+  line-height: 1.7;
 }
+
+/* QUICK BUTTONS */
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 25px;
+}
+
+.quick button {
+  padding: 11px 16px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quick button:hover {
+  background: #dbeafe;
+}
+
+/* SECTION HEADINGS */
 
 .section-title {
-  color: #1d4ed8 !important;
+  margin: 22px 0 11px;
+  color: #1e40af;
+  font-size: 16px;
+  font-weight: 700;
 }
 
-.chat,
-.notes {
-  background: white !important;
-  border: 1px solid #dbeafe !important;
-  box-shadow: 0 3px 15px #2563eb12 !important;
+/* CONVERSATION */
+
+.chat {
+  min-height: 220px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 15px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+}
+
+.bubble {
+  width: fit-content;
+  max-width: 90%;
+  padding: 12px 15px;
+  margin: 7px 0;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .bot {
-  background: #eff6ff !important;
-  color: #1e3a8a !important;
+  background: #eaf2ff;
+  color: #1e3a8a;
+  border: 1px solid #dbeafe;
 }
 
 .user {
-  background: #2563eb !important;
-  color: white !important;
+  margin-left: auto;
+  background: #2563eb;
+  color: white;
+}
+
+/* CHAT FORM */
+
+form {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
 }
 
 input,
 textarea {
-  background: white !important;
-  color: #172554 !important;
-  border: 1px solid #bfdbfe !important;
+  width: 100%;
+  padding: 13px 14px;
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
 }
 
-.quick button,
-.notes button,
+input:focus,
+textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px #3b82f620;
+}
+
 form button {
-  background: #2563eb !important;
-  color: white !important;
-  border: none !important;
+  padding: 0 23px;
+  border: none;
+  border-radius: 11px;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.logo {
-  background: linear-gradient(135deg, #2563eb, #38bdf8) !important;
-  box-shadow: 0 4px 15px #2563eb40 !important;
+/* PERSONAL NOTES */
+
+.notes {
+  padding: 15px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
 }
 
-.status {
-  background: #dcfce7 !important;
-  color: #15803d !important;
-  border-color: #86efac !important;
+.notes textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.notes button {
+  margin-top: 10px;
+  padding: 11px 18px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notes p {
+  color: #15803d;
+  font-size: 13px;
+}
+
+/* BUTTON EFFECTS */
+
+button {
+  font-family: inherit;
+  transition: .2s ease;
+}
+
+button:hover {
+  filter: brightness(.96);
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 25px;
+  padding: 15px 0;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+  .app {
+    width: 100%;
+    padding: 15px;
+  }
+
+  header h1 {
+    font-size: 21px;
+  }
+
+  .logo {
+    width: 45px;
+    height: 45px;
+  }
+
+  .welcome {
+    padding: 22px 17px;
+  }
+
+  .welcome h2 {
+    font-size: 21px;
+  }
+
+  .quick button {
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  .chat {
+    min-height: 220px;
+  }
+
+  form button {
+    padding: 0 16px;
+  }
 }
